@@ -1,108 +1,183 @@
-# Hospital-Appointment-system-
 # Smart Hospital Appointment Management System
 
 ## Project Overview
 
-The Smart Hospital Appointment Management System is a web-based application developed to simplify the process of booking and managing hospital appointments. The system provides an efficient platform for patients, doctors, and administrators to interact and manage healthcare appointments digitally.
+The **Smart Hospital Appointment Management System** is a web-based application designed to simplify and digitize the hospital appointment management process.
 
-Patients can book appointments online, doctors can manage their schedules, and administrators can oversee the entire appointment process. This system reduces manual paperwork, minimizes waiting times, and improves the overall efficiency of hospital operations.
+The system provides a centralized platform where patients can search for doctors, check their availability, book appointments, and manage their appointment history. Doctors can manage their schedules, view upcoming appointments, and access relevant patient information. Administrators can manage doctors, patients, departments, and appointments through an administrative dashboard.
+
+The application aims to reduce manual paperwork, minimize patient waiting times, prevent appointment scheduling conflicts, and improve the overall efficiency of hospital operations.
 
 ---
 
 ## Objectives
 
-- Provide an easy-to-use online appointment booking system.
+- Provide an easy-to-use online hospital appointment booking platform.
 - Reduce patient waiting time and administrative workload.
-- Improve doctor schedule management.
+- Improve doctor schedule and availability management.
 - Maintain secure patient and appointment records.
-- Enhance communication between patients and healthcare providers.
+- Prevent duplicate appointment bookings.
+- Provide centralized management for hospital administrators.
+- Improve communication between patients and healthcare providers.
 
 ---
 
 ## Features
 
-### Patient Module
-- User Registration and Login
-- View Available Doctors
-- Search Doctors by Specialty
-- Book Appointments
-- Cancel Appointments
-- View Appointment History
-- Manage Profile Information
+### 1. Patient Module
 
-### Doctor Module
-- Secure Login
-- View Scheduled Appointments
-- Manage Availability
-- Update Appointment Status
-- Access Patient Information
+- Patient Registration and Login.
+- Secure User Authentication.
+- View Available Doctors.
+- Search Doctors by Name and Specialty.
+- View Doctor Profiles and Consultation Details.
+- Check Available Appointment Slots.
+- Book Hospital Appointments.
+- Cancel Appointments.
+- View Upcoming and Previous Appointments.
+- Manage Personal Profile Information.
 
-### Admin Module
-- Manage Doctors
-- Manage Patients
-- Manage Appointments
-- Monitor System Activities
-- Generate Reports
+### 2. Doctor Module
+
+- Secure Doctor Login.
+- View Personal Dashboard.
+- View Scheduled Appointments.
+- Manage Daily Availability.
+- Accept or Reject Appointment Requests.
+- Update Appointment Status.
+- View Relevant Patient Information.
+- Maintain Appointment History.
+
+### 3. Admin Module
+
+- Admin Authentication.
+- Manage Doctor Accounts.
+- Manage Patient Accounts.
+- Add and Manage Hospital Departments.
+- Manage Appointments.
+- Monitor Overall Appointment Activities.
+- View System Statistics.
+- Generate Appointment Reports.
 
 ---
 
 ## System Architecture
 
+The application follows a three-tier architecture consisting of the presentation layer, application layer, and database layer.
+
 ```text
-+------------------+
-|     Patient      |
-+------------------+
-         |
-         v
-+------------------+
-|   Web Interface  |
-+------------------+
-         |
-         v
-+------------------+
-| Application Layer|
-| (Java JSP/Servlets)
-+------------------+
-         |
-         v
-+------------------+
-|  MySQL Database  |
-+------------------+
++--------------------------------+
+|          USER LAYER            |
+|                                |
+|   Patient | Doctor | Admin     |
++--------------------------------+
+                |
+                v
++--------------------------------+
+|       PRESENTATION LAYER       |
+|                                |
+|       React.js Frontend        |
+|                                |
+|       HTML5 | CSS3             |
+|       JavaScript | Bootstrap   |
++--------------------------------+
+                |
+                v
++--------------------------------+
+|        APPLICATION LAYER       |
+|                                |
+|       Python Django            |
+|                                |
+|       Django REST Framework     |
+|                                |
+|       Authentication           |
+|       Appointment Management   |
+|       Doctor Management        |
+|       Patient Management       |
++--------------------------------+
+                |
+                v
++--------------------------------+
+|         DATABASE LAYER         |
+|                                |
+|          PostgreSQL            |
+|                                |
+|       Django ORM                |
++--------------------------------+
 ```
+
+### Architecture Components
+
+- **Presentation Layer:** Provides an interactive user interface using React.js.
+- **Application Layer:** Handles business logic, authentication, appointment scheduling, and API requests using Django.
+- **Database Layer:** Stores and manages application data using PostgreSQL.
 
 ---
 
 ## Technologies Used
 
 ### Frontend
-- HTML5
-- CSS3
-- JavaScript
-- Bootstrap
+
+| Technology | Purpose |
+|---|---|
+| React.js | Building interactive user interfaces |
+| HTML5 | Webpage structure |
+| CSS3 | Styling and layouts |
+| JavaScript | Frontend functionality |
+| Bootstrap / Tailwind CSS | Responsive UI components |
 
 ### Backend
-- Java
-- JSP (Java Server Pages)
-- Servlets
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming language |
+| Django | Backend web framework |
+| Django REST Framework | Developing REST APIs |
+| Django ORM | Database operations |
+| JWT Authentication | Secure API authentication |
 
 ### Database
-- MySQL
+
+| Technology | Purpose |
+|---|---|
+| PostgreSQL | Relational database management |
+| SQL | Database queries and operations |
 
 ### Development Tools
-- Eclipse IDE / IntelliJ IDEA
-- Apache Tomcat Server
-- MySQL Workbench
+
+- Visual Studio Code / PyCharm
+- PostgreSQL
+- pgAdmin
+- Postman
 - Git & GitHub
+- Python Virtual Environment
 
 ---
 
-## Database Tables
+## Database Design
 
-- Patient
-- Doctor
-- Appointment
-- Admin
-- Department
+The application uses PostgreSQL to maintain structured and relational data.
+
+### Main Database Tables
+
+| Table | Description |
+|---|---|
+| Users | Stores login credentials and user roles |
+| Patients | Stores patient personal information |
+| Doctors | Stores doctor profiles and professional details |
+| Departments | Stores hospital department information |
+| Doctor_Availability | Maintains doctor availability and time slots |
+| Appointments | Stores patient appointment details |
+| Prescriptions | Stores prescriptions associated with appointments |
+
+### Database Relationships
+
+- A patient can book multiple appointments.
+- A doctor can have multiple appointments.
+- A department can have multiple doctors.
+- Each appointment belongs to one patient and one doctor.
+- An appointment can have an associated prescription.
+- A doctor can have multiple availability slots.
 
 ---
 
@@ -110,47 +185,145 @@ Patients can book appointments online, doctors can manage their schedules, and a
 
 ### Prerequisites
 
-- Java JDK 8 or later
-- Apache Tomcat Server
-- MySQL Server
-- Eclipse IDE or IntelliJ IDEA
+Install the following software before running the application:
 
-### Steps
+- Python 3.11 or later.
+- Node.js and npm.
+- PostgreSQL.
+- Visual Studio Code or PyCharm.
+- Git.
 
-1. Clone the repository:
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/your-username/smart-hospital-appointment-management-system.git
+
+cd smart-hospital-appointment-management-system
 ```
 
-2. Import the project into Eclipse/IntelliJ.
+### Step 2: Backend Setup
 
-3. Create the database in MySQL.
+Navigate to the backend directory:
 
-4. Import the SQL script into MySQL.
+```bash
+cd backend
+```
 
-5. Configure database credentials in the project.
+Create a virtual environment:
 
-6. Deploy the project on Apache Tomcat.
+```bash
+python -m venv venv
+```
 
-7. Run the application and open:
+Activate the virtual environment.
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install django djangorestframework psycopg2-binary djangorestframework-simplejwt django-cors-headers
+```
+
+Run database migrations:
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+Start the Django development server:
+
+```bash
+python manage.py runserver
+```
+
+Backend server:
 
 ```text
-http://localhost:8080/HospitalAppointmentSystem
+http://127.0.0.1:8000/
 ```
+
+### Step 3: Frontend Setup
+
+Open another terminal and navigate to the frontend directory:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the React development server:
+
+```bash
+npm run dev
+```
+
+### Step 4: Database Configuration
+
+1. Install and start PostgreSQL.
+2. Create a database named `hospital_appointment`.
+3. Configure the database credentials in Django's `settings.py` or environment variables.
+4. Run Django migrations to create the required database tables.
+
+### Step 5: Run the Application
+
+Once both servers are running, open the frontend application in your browser.
+
+The frontend and backend communicate through REST APIs.
 
 ---
 
 ## Project Modules
 
 | Module | Description |
-|----------|-------------|
-| Patient | Books and manages appointments |
-| Doctor | Views and manages appointment schedules |
-| Admin | Controls users, doctors, and appointments |
-| Database | Stores patient, doctor, and appointment information |
+|---|---|
+| Patient | Registration, doctor search, appointment booking, cancellation, and appointment history |
+| Doctor | Appointment scheduling, availability management, and patient information |
+| Admin | Doctor, patient, department, and appointment management |
+| Authentication | Secure login, registration, and role-based access control |
+| Database | Stores and manages patient, doctor, department, and appointment records |
 
 ---
+
+## Future Enhancements
+
+- Email notifications for appointment confirmation.
+- Automatic appointment reminders.
+- Online consultation fee payments.
+- Doctor rating and review system.
+- Online prescription management.
+- PDF appointment reports.
+- Real-time appointment status updates.
+- Analytics dashboard for hospital administrators.
+
+---
+
+## Security Considerations
+
+- Passwords are stored using secure password hashing.
+- Role-based access control restricts access to authorized users.
+- JWT authentication protects API endpoints.
+- Input validation helps prevent invalid data submissions.
+- Database constraints help maintain data consistency.
+- Patient information is accessible only to authorized users.
+
+---
+
+## Conclusion
+
+The Smart Hospital Appointment Management System provides a digital solution for managing hospital appointments efficiently. By integrating React.js, Python Django, Django REST Framework, and PostgreSQL, the application aims to provide a secure, scalable, and user-friendly platform for patients, doctors, and hospital administrators.
+
+The system reduces manual appointment management, improves scheduling efficiency, and supports better coordination between patients and healthcare providers.
 
 ## Advantages
 
