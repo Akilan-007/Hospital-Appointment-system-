@@ -1,8 +1,8 @@
-# Smart Hospital Appointment Management System
+# Smart Hospital Management System
 
 ## Project Overview
 
-The **Smart Hospital Appointment Management System** is a web-based application designed to simplify and digitize the hospital appointment management process.
+The **Smart Hospital Management System** is a web-based application designed to simplify and digitize the hospital appointment management process.
 
 The system provides a centralized platform where patients can search for doctors, check their availability, book appointments, and manage their appointment history. Doctors can manage their schedules, view upcoming appointments, and access relevant patient information. Administrators can manage doctors, patients, departments, and appointments through an administrative dashboard.
 
